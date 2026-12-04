@@ -37,7 +37,9 @@ application developed using Flask and PostgreSQL.
 6. Run the application:
 
    python app.py
+## Live Demo
 
+https://smartseat-booking.onrender.com
 ## Project Repository
 
 https://github.com/Mangalamounika27/SmartSeat-Booking
