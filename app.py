@@ -10,16 +10,26 @@ app = Flask(__name__)
 app.secret_key = "smartseat_secret_key_2026"
 
 
+
 # Database Connection
 def get_db_connection():
-    conn = psycopg2.connect(
-        host="localhost",
-        database="smartseat_db",
-        user="postgres",
-       password=os.getenv("mouniTest@123"),
-        port="5432"
-    )
+    database_url = os.getenv("DATABASE_URL")
+
+    if database_url:
+        # Render PostgreSQL connection
+        conn = psycopg2.connect(database_url)
+    else:
+        # Local PostgreSQL connection
+        conn = psycopg2.connect(
+            host="localhost",
+            database="smartseat_db",
+            user="postgres",
+            password=os.getenv("mounitest@123"),
+            port="5432"
+        )
+
     return conn
+
 
 
 # Home Page
