@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - SmartSeat</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        .booking {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+            text-align: left;
+        }
+
+        .booking p {
+            margin: 10px 0;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        .cancelled {
+            color: red;
+            font-weight: bold;
+        }
+
+        .cancel-btn {
+            background: #dc2626;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Bookings</h1>
+
+    {% if bookings %}
+        {% for booking in bookings %}
+            <div class="booking">
+                <h2>{{ booking[1] }}</h2>
+
+                <p><b>Booking ID:</b> {{ booking[0] }}</p>
+                <p><b>Event Date:</b> {{ booking[2] }}</p>
+                <p><b>Total Seats:</b> {{ booking[3] }}</p>
+                <p><b>Seat Numbers:</b> {{ booking[5] }}</p>
+
+                {% if booking[4] == 'confirmed' %}
+                    <p class="status">
+                        Status: {{ booking[4] }}
+                    </p>
+
+                    <form method="POST"
+                          action="{{ url_for('cancel_booking', booking_id=booking[0]) }}"
+                          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                        <button type="submit" class="cancel-btn">
+                            Cancel Booking
+                        </button>
+                    </form>
+
+                {% else %}
+                    <p class="cancelled">
+                        Status: {{ booking[4] }}
+                    </p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <h3>You have no bookings yet.</h3>
+    {% endif %}
+
+    <a href="{{ url_for('events') }}">Back to Events</a>
+
+</body>
+</html>

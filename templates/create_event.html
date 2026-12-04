@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event - SmartSeat</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Create New Event</h2>
+
+    <form method="POST" action="{{ url_for('create_event') }}">
+
+        <input type="text"
+               name="event_name"
+               placeholder="Enter Event Name"
+               required>
+
+        <input type="date"
+               name="event_date"
+               required>
+
+        <input type="number"
+               name="capacity"
+               placeholder="Enter Total Seats"
+               min="1"
+               required>
+
+        <button type="submit">Create Event</button>
+
+    </form>
+
+    <p>
+        <a href="{{ url_for('events') }}">Back to Events</a>
+    </p>
+</div>
+
+</body>
+</html>

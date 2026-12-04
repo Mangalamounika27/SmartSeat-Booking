@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSeat - Select Seats</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            text-align: center;
+            margin: 0;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .screen {
+            background: #cbd5e1;
+            padding: 12px;
+            margin: 25px auto;
+            max-width: 350px;
+            border-radius: 8px;
+        }
+
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(5, 55px);
+            gap: 12px;
+            justify-content: center;
+            margin: 30px auto;
+        }
+
+        .seat {
+            background: #22c55e;
+            color: white;
+            padding: 15px 0;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .seat.selected {
+            background: #2563eb;
+        }
+
+        .seat.booked {
+            background: #dc2626;
+            cursor: not-allowed;
+        }
+
+        .seat.held {
+            background: #eab308;
+            cursor: not-allowed;
+        }
+
+        .seat:disabled {
+            opacity: 1;
+        }
+
+        .legend {
+            margin: 20px;
+        }
+
+        .legend span {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 12px;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .available-label { background: #22c55e; }
+        .booked-label { background: #dc2626; }
+        .held-label { background: #eab308; }
+
+        .confirm {
+            background: #172554;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SmartSeat Booking</h1>
+</header>
+
+<div class="container">
+
+    <h2>{{ event[1] }}</h2>
+
+    <p>Event ID: {{ event_id }}</p>
+    <p>Event Date: {{ event[2] }}</p>
+    <p>Total Seats: {{ capacity }}</p>
+
+    <div class="screen">
+        SCREEN THIS SIDE
+    </div>
+
+    <div class="legend">
+        <span class="available-label">Available</span>
+        <span class="booked-label">Booked</span>
+        <span class="held-label">Temporarily Held</span>
+    </div>
+
+    <form id="seatForm"
+          method="POST"
+          action="{{ url_for('hold_seats', event_id=event_id) }}">
+
+        <div class="seats">
+
+            {% for seat in range(1, capacity + 1) %}
+
+                {% if seat in booked_seats %}
+
+                    <button type="button"
+                            class="seat booked"
+                            disabled>{{ seat }}</button>
+
+                {% elif seat in held_seats %}
+
+                    <button type="button"
+                            class="seat held"
+                            disabled>{{ seat }}</button>
+
+                {% else %}
+
+                    <button type="button"
+                            name="seats"
+                            value="{{ seat }}"
+                            class="seat"
+                            onclick="selectSeat(this)">
+                        {{ seat }}
+                    </button>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <p>Selected Seats: <span id="count">0</span></p>
+
+        <button type="submit" class="confirm">
+            Hold Selected Seats
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    function selectSeat(button) {
+        button.classList.toggle("selected");
+
+        let selected = document.querySelectorAll(".seat.selected");
+
+        document.getElementById("count").innerText =
+            selected.length;
+    }
+
+    document.getElementById("seatForm").addEventListener(
+        "submit", function(event) {
+
+            let selectedSeats =
+                document.querySelectorAll(".seat.selected");
+
+            if (selectedSeats.length === 0) {
+                event.preventDefault();
+                alert("Please select at least one seat!");
+                return;
+            }
+
+            document.querySelectorAll(
+                ".selected-seat-input"
+            ).forEach(input => input.remove());
+
+            selectedSeats.forEach(seat => {
+                let input = document.createElement("input");
+
+                input.type = "hidden";
+                input.name = "seats";
+                input.value = seat.value;
+                input.className = "selected-seat-input";
+
+                this.appendChild(input);
+            });
+        }
+    );
+</script>
+
+</body>
+</html>

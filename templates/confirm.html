@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Booking</title>
+</head>
+<body>
+    <h2>Confirm Your Booking</h2>
+    <p>Your selected seats are held for 2 minutes.</p>
+
+    <form method="POST" action="{{ url_for('confirm_booking', event_id=event_id) }}">
+        <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('seats', event_id=event_id) }}">Back to Seats</a>
+</body>
+</html>
